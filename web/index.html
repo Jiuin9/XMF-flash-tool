@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101725">
+  <meta name="description" content="XMF Flash Web 固件准备与校验界面原型。文件仅在本地浏览器处理，不执行设备刷写。">
+  <title>XMF Flash Web · 固件工作台</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="XMF Flash Web 首页"><span class="brand-mark">X</span><span>XMF <b>Flash Web</b></span></a>
+    <span class="local-badge"><i></i> 本地处理 · 不上传文件</span>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro">
+      <p class="eyebrow">BROWSER PROTOTYPE</p>
+      <h1>固件准备工作台</h1>
+      <p class="subtitle">在浏览器中整理固件、查看文件信息并计算 SHA-256。当前版本不会连接设备或写入分区。</p>
+    </section>
+
+    <section class="warning" role="note">
+      <div class="warning-icon" aria-hidden="true">!</div>
+      <div><strong>重要：这不是可刷写版本</strong><p>原项目依赖 Windows / Qt、USB 驱动及各平台专用协议。网页原型只处理你主动选择的本地文件；刷写、擦除、解锁、USB 命令均未实现。请勿将本页当作救砖或刷机工具。</p></div>
+    </section>
+
+    <div class="columns">
+      <section class="panel" aria-labelledby="device-title">
+        <div class="panel-heading"><div><span class="step">01</span><h2 id="device-title">设备信息</h2></div><span class="pill">仅供记录</span></div>
+        <label for="platform">目标平台 / 模式</label>
+        <select id="platform">
+          <option value="">选择设备模式（可选）</option>
+          <option>Qualcomm · Fastboot</option>
+          <option>Qualcomm · Recovery / ADB Sideload</option>
+          <option>Qualcomm · 9008 EDL</option>
+          <option>MediaTek · BROM / DA</option>
+          <option>Unisoc · FDL</option>
+          <option>Rockchip · MaskROM / Loader</option>
+          <option>Allwinner · FEL</option>
+          <option>其他 / 尚未确认</option>
+        </select>
+        <label for="model">设备型号</label>
+        <input id="model" type="text" maxlength="120" placeholder="例如：厂商型号（以设备实际信息为准）" autocomplete="off">
+        <p class="hint">网页不会读取 USB 设备、手机序列号或设备存储。型号信息仅保存在当前页面内存中。</p>
+      </section>
+
+      <section class="panel" aria-labelledby="firmware-title">
+        <div class="panel-heading"><div><span class="step">02</span><h2 id="firmware-title">选择固件文件</h2></div><span id="file-count" class="pill">0 个文件</span></div>
+        <label class="dropzone" id="dropzone" for="file-picker" tabindex="0" role="button" aria-label="选择固件文件">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>点击选择文件，或拖放到此处</strong>
+          <span class="hint">文件留在你的设备上，不会上传。可多选。</span>
+        </label>
+        <input id="file-picker" type="file" multiple>
+        <div class="toolbar">
+          <button id="hash-all" class="button secondary" type="button" disabled>计算 SHA-256</button>
+          <button id="clear-files" class="button quiet" type="button" disabled>清空列表</button>
+        </div>
+        <div id="file-list" class="file-list" aria-live="polite"><div class="empty">尚未选择文件</div></div>
+        <p class="hint">SHA-256 使用浏览器 Web Crypto 计算。单个文件超过 256 MiB 时不提供网页哈希，避免占用过多内存。</p>
+      </section>
+    </div>
+
+    <section class="panel report-panel" aria-labelledby="report-title">
+      <div class="panel-heading"><div><span class="step">03</span><h2 id="report-title">本地检查清单</h2></div><span class="pill">不会执行设备操作</span></div>
+      <div class="checklist">
+        <div class="check-item"><span class="check-dot"></span><span>确认固件来源可信，且与准确的设备型号 / 硬件版本匹配</span></div>
+        <div class="check-item"><span class="check-dot"></span><span>确认你已备份重要数据，并了解刷写可能造成的数据丢失或设备损坏</span></div>
+        <div class="check-item"><span class="check-dot"></span><span>核对官方刷写说明、签名要求、反回滚限制与电量要求</span></div>
+      </div>
+      <div class="toolbar report-actions">
+        <button id="download-report" class="button primary" type="button">下载本地检查报告</button>
+        <span class="hint">报告仅包含设备备注、文件名、大小和可用的 SHA-256。</span>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>浏览器限制：</strong>建议使用最新版桌面 Chrome / Edge。手机浏览器的文件权限、内存及 USB 支持有限；本页面不支持实际设备刷写。若要执行刷写，请使用设备厂商或项目提供的受支持工具和说明。</p>
+      <p class="footer-meta">XMF Flash Web · 静态前端原型 · 所有处理均在本地浏览器内进行</p>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
