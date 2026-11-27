@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101725"><title>XMF Fastboot Web · 实验版</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="fastboot.css">
+  <script src="fastboot.js" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">X</span><span>XMF <b>Fastboot Web</b></span></a><span class="local-badge"><i></i> WebUSB · 文件不上传</span></header>
+<main class="shell fastboot-shell">
+<section class="intro"><p class="eyebrow">EXPERIMENTAL · FASTBOOT ONLY</p><h1>Fastboot 刷写工作台</h1><p class="subtitle">面向支持 WebUSB 的桌面 Chrome/Edge。仅提供受限的 Fastboot 分区刷写流程。</p></section>
+<section class="warning" role="alert"><div class="warning-icon">!</div><div><strong>高风险实验功能：可能导致数据丢失或设备无法启动</strong><p>先确认设备型号、固件来源和厂商说明。只允许 boot、init_boot、recovery、vendor_boot。刷写期间不要拔线或关闭页面。</p></div></section>
+<section class="panel"><div class="panel-heading"><div><span class="step">01</span><h2>连接 Fastboot 设备</h2></div><span id="connection-badge" class="pill">未连接</span></div>
+<p class="hint">将设备启动到 Bootloader/Fastboot 模式。Chrome 会弹出 USB 设备选择框。</p>
+<div class="toolbar"><button id="connect" class="button primary" type="button">选择并连接设备</button><button id="disconnect" class="button quiet" type="button" disabled>断开</button><button id="read-info" class="button secondary" type="button" disabled>读取设备信息</button></div>
+<div id="device-info" class="device-info" aria-live="polite">尚未连接设备。</div></section>
+<section class="panel"><div class="panel-heading"><div><span class="step">02</span><h2>选择分区与镜像</h2></div><span class="pill">仅本地文件</span></div>
+<div class="columns flash-columns"><div><label for="partition">目标分区</label><select id="partition"><option value="boot">boot</option><option value="init_boot">init_boot</option><option value="recovery">recovery</option><option value="vendor_boot">vendor_boot</option></select><p class="hint">设备可能没有该分区或要求厂商专用工具。</p></div><div><label for="image">镜像文件（.img）</label><input id="image" type="file" accept=".img,application/octet-stream"><p id="image-info" class="hint">请选择与设备型号完全匹配的镜像。</p></div></div>
+<div class="partition-check"><button id="check-size" class="button secondary" type="button" disabled>读取分区容量并检查</button><span id="size-result" class="hint">需先连接设备。</span></div></section>
+<section class="panel danger-panel"><div class="panel-heading"><div><span class="step">03</span><h2>确认并刷写</h2></div><span class="pill danger-pill">写入操作</span></div>
+<label class="ack-label"><input id="ack-risk" type="checkbox"><span>我已核对型号和镜像、备份重要数据，并理解刷写风险。</span></label>
+<label for="confirm-text">输入 <code id="confirm-prompt">FLASH boot</code></label><input id="confirm-text" type="text" autocomplete="off" spellcheck="false" placeholder="按提示准确输入">
+<div class="toolbar"><button id="flash" class="button danger-button" type="button" disabled>刷写所选分区</button><span class="hint">不会自动重启。</span></div></section>
+<section class="panel"><div class="panel-heading"><div><span class="step">LOG</span><h2>操作日志</h2></div><button id="clear-log" class="button quiet" type="button">清空</button></div><pre id="log" class="log" aria-live="polite">等待连接。</pre></section>
+<footer><p><strong>兼容性：</strong>需要 HTTPS 或 localhost、桌面 Chrome/Edge 和支持的 Fastboot USB interface。此版本未经真机验证；设备型号、固件签名、反回滚、槽位兼容性都无法由网页保证。</p><p class="footer-meta"><a href="index.html">返回文件工作台</a></p></footer>
+</main><div id="toast" class="toast" role="status"></div>
+</body></html>
